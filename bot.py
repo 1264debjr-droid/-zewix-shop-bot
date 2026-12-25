@@ -12,10 +12,11 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-ADMIN_ID = int(os.environ.get("ADMIN_ID", "0"))
+BOT_TOKEN = "9112349596:AAFS83aaIwhb1YNZ-3kMubtRBDMEXQkUZMU"
+ADMIN_ID = 8571180681
 WEBAPP_URL = "https://1264debjr-droid.github.io/-zewix-shop-webapp/"
 MANAGER_URL = "https://t.me/Zewix0"
+
 
 conn = sqlite3.connect("shop.db")
 conn.execute(
