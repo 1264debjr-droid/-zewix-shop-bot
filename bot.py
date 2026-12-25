@@ -12,13 +12,17 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-BOT_TOKEN = "9112349596:AAHDxiFsuTkpXsUWlCUuNpJC6CnNy-0b390"
-ADMIN_ID = 8571180681
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+ADMIN_ID = int(os.environ.get("ADMIN_ID", "").strip() or 0)
+# На Railway RAILWAY_VOLUME_MOUNT_PATH задаётся сам, когда к сервису подключён volume.
+DB_PATH = os.path.join(os.environ.get("RAILWAY_VOLUME_MOUNT_PATH", "."), "shop.db")
 WEBAPP_URL = "https://1264debjr-droid.github.io/-zewix-shop-webapp/"
 MANAGER_URL = "https://t.me/Zewix0"
 
+if not BOT_TOKEN:
+    raise SystemExit("Не задана переменная окружения BOT_TOKEN")
 
-conn = sqlite3.connect("shop.db")
+conn = sqlite3.connect(DB_PATH)
 conn.execute(
     """
     CREATE TABLE IF NOT EXISTS orders (
@@ -32,6 +36,12 @@ conn.execute(
     """
 )
 conn.commit()
+
+
+def format_item(item: dict) -> str:
+    color = item.get("color") or "Без цвета"
+    variant = item.get("variant") or item.get("size") or "без размера"
+    return f"  - {item.get('name', 'Товар')} · {color} ({variant}) × {item['qty']}"
 
 
 def main_kb() -> ReplyKeyboardMarkup:
@@ -101,10 +111,7 @@ async def handle_webapp_order(message: Message, bot: Bot) -> None:
     )
     conn.commit()
 
-    items_text = "\n".join(
-        f"  - {x['name']} · {x.get('color', 'Без цвета')} ({x['size']}) × {x['qty']}"
-        for x in items
-    )
+    items_text = "\n".join(format_item(x) for x in items)
     await message.answer(
         f"Заказ {code} оформлен — {total} zł (доставка InPost: {delivery} zł)\n{items_text}",
         reply_markup=main_kb(),
