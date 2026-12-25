@@ -12,7 +12,7 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-BOT_TOKEN = "9112349596:AAFS83aaIwhb1YNZ-3kMubtRBDMEXQkUZMU"
+BOT_TOKEN = "9112349596:AAHDxiFsuTkpXsUWlCUuNpJC6CnNy-0b390"
 ADMIN_ID = 8571180681
 WEBAPP_URL = "https://1264debjr-droid.github.io/-zewix-shop-webapp/"
 MANAGER_URL = "https://t.me/Zewix0"
